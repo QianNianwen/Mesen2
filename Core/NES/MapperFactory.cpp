@@ -71,6 +71,7 @@
 #include "NES/Mappers/Mmc3Variants/MMC3_165.h"
 #include "NES/Mappers/Mmc3Variants/MMC3_182.h"
 #include "NES/Mappers/Mmc3Variants/MMC3_187.h"
+#include "NES/Mappers/Mmc3Variants/MMC3_195.h"
 #include "NES/Mappers/Mmc3Variants/MMC3_196.h"
 #include "NES/Mappers/Mmc3Variants/MMC3_197.h"
 #include "NES/Mappers/Mmc3Variants/MMC3_198.h"
@@ -465,7 +466,7 @@ BaseMapper* MapperFactory::GetMapperFromID(RomData &romData)
 		case 192: return new MMC3_ChrRam(0x08, 0x0B, 4);
 		case 193: return new NtdecTc112();
 		case 194: return new MMC3_ChrRam(0x00, 0x01, 2);
-		case 195: return new MMC3_ChrRam(0x00, 0x03, 4);
+		case 195: return new MMC3_195();
 		case 196: return new MMC3_196();
 		case 197: return new MMC3_197();
 		case 198: return new MMC3_198();

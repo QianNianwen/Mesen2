@@ -1761,6 +1761,9 @@
     <ClInclude Include="NES\Mappers\Mmc3Variants\MMC3_187.h">
       <Filter>NES\Mappers\Mmc3Variants</Filter>
     </ClInclude>
+    <ClInclude Include="NES\Mappers\Mmc3Variants\MMC3_195.h">
+      <Filter>NES\Mappers\Mmc3Variants</Filter>
+    </ClInclude>
     <ClInclude Include="NES\Mappers\Mmc3Variants\MMC3_196.h">
       <Filter>NES\Mappers\Mmc3Variants</Filter>
     </ClInclude>

@@ -14,6 +14,7 @@ private:
 protected:
 	uint32_t GetWorkRamSize() override { return 0x1000; }
 	uint32_t GetWorkRamPageSize() override { return 0x1000; }
+	uint32_t GetMapperRamSize() override { return 0x1000; }
 	uint16_t GetChrRamPageSize() override { return 0x400; }
 	bool ForceWorkRamSize() override { return true; }
 
@@ -24,12 +25,17 @@ protected:
 		_exRegs[2] = GetPrgPageCount() - 2;
 		_exRegs[3] = GetPrgPageCount() - 1;
 
-		//Set 4kb of work ram at $5000, mirrored
-		SetCpuMemoryMapping(0x5000, 0x7FFF, 0, PrgMemoryType::WorkRam);
+		if(HasBattery() || _workRamSize == 0) {
+			// 带电池存档时始终在 $5000-$5FFF 映射独立 4KB 扩展 RAM，避免与 SaveRam 冲突或被置零
+			SetCpuMemoryMapping(0x5000, 0x5FFF, PrgMemoryType::MapperRam, 0, MemoryAccessType::ReadWrite);
+		} else {
+			// 无电池存档时保持 $5000-$7FFF 镜像到 4KB WorkRam
+			SetCpuMemoryMapping(0x5000, 0x7FFF, 0, PrgMemoryType::WorkRam);
+		}
 
 		MMC3::InitMapper();
 
-		if(GetSaveRamSize() == 0) {
+		if(_saveRamSize == 0 && _workRamSize > 0) {
 			SetCpuMemoryMapping(0x5000, 0x7FFF, 0, PrgMemoryType::WorkRam);
 		}
 	}
@@ -43,7 +49,9 @@ protected:
 	void WriteRegister(uint16_t addr, uint8_t value) override
 	{
 		if(addr == 0x8001 && (GetState().Reg8000 & 0x07) >= 6) {
-			_exRegs[(GetState().Reg8000 & 0x07) - 6] = value & (value >= 0x40 ? 0x4F : 0x3F);
+			// 原版 640KB 卡带保留 0x4F 截断；大于 640KB 的 1MB+ 改版完整透传 Bank 号
+			uint8_t bank = (_prgSize > 0xA0000) ? value : (value & (value >= 0x40 ? 0x4F : 0x3F));
+			_exRegs[(GetState().Reg8000 & 0x07) - 6] = bank;
 		}
 		MMC3::WriteRegister(addr, value);
 	}

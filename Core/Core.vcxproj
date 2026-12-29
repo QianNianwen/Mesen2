@@ -289,6 +289,7 @@
     <ClInclude Include="NES\Mappers\Mmc3Variants\MMC3_165.h" />
     <ClInclude Include="NES\Mappers\Mmc3Variants\MMC3_182.h" />
     <ClInclude Include="NES\Mappers\Mmc3Variants\MMC3_187.h" />
+    <ClInclude Include="NES\Mappers\Mmc3Variants\MMC3_195.h" />
     <ClInclude Include="NES\Mappers\Mmc3Variants\MMC3_196.h" />
     <ClInclude Include="NES\Mappers\Mmc3Variants\MMC3_197.h" />
     <ClInclude Include="NES\Mappers\Mmc3Variants\MMC3_198.h" />
