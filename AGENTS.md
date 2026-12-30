@@ -4,6 +4,7 @@
 
 - **远程构建**：本机无 MSVC/MSBuild，推送到 `QianNianwen/Mesen2` 由 GitHub Actions（`.github/workflows/build.yml`）编译；本地部署拉取 `Mesen (Windows - net8.0 - AoT)` 独立单文件产物（零 .NET 运行时依赖）。
 - **Workflow 权限**：修改 `.github/workflows/build.yml` 前先通过 `gh auth refresh -s workflow` 补齐 `workflow` scope，否则推送会被拒；仅改文档时提交信息附带 `[skip ci]` 跳过构建。
+- **版本号与发版**：内核版本在 `Core/Shared/EmuSettings.cpp`（数字版本 + `VersionSuffix` 展示后缀 `_qnw`），UI 统一通过 `EmuApi.GetMesenVersionString()` 显示；工程版本在 `UI/UI.csproj`（`Version`/`FileVersion` 纯数字，`InformationalVersion` 带后缀）。推 `v*` 标签触发 `build.yml` 的 `release` job，自动创建 GitHub Release 并上传 `Mesen-<tag>-win-x64.exe`。
 
 ## NES Mapper 改造约束
 

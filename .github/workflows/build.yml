@@ -8,6 +8,9 @@ env:
   DOTNET_CLI_TELEMETRY_OPTOUT: 1
   DOTNET_SKIP_FIRST_TIME_EXPERIENCE: 1
 
+permissions:
+  contents: write
+
 jobs:
   windows:
     runs-on: windows-latest
@@ -46,3 +49,33 @@ jobs:
           name: Mesen (Windows - net8.0 - AoT)
           path: |
             build/TmpReleaseBuild/Mesen.exe
+
+  release:
+    needs: windows
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download Mesen artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: Mesen (Windows - net8.0 - AoT)
+          path: dist
+
+      - name: Rename artifact with tag
+        run: mv dist/Mesen.exe "dist/Mesen-${GITHUB_REF_NAME}-win-x64.exe"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ASSET="dist/Mesen-${GITHUB_REF_NAME}-win-x64.exe"
+          if gh release view "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" "${ASSET}" --repo "${GITHUB_REPOSITORY}" --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" "${ASSET}" \
+              --repo "${GITHUB_REPOSITORY}" \
+              --title "Mesen ${GITHUB_REF_NAME}" \
+              --generate-notes
+          fi

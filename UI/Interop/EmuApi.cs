@@ -31,6 +31,12 @@ namespace Mesen.Interop
 			return new Version((int)major, (int)minor, (int)revision);
 		}
 
+		[DllImport(DllPath, EntryPoint = "GetMesenVersionString")] private static extern IntPtr GetMesenVersionStringWrapper();
+		public static string GetMesenVersionString()
+		{
+			return Utf8Utilities.PtrToStringUtf8(GetMesenVersionStringWrapper());
+		}
+
 		[DllImport(DllPath, EntryPoint = "GetMesenBuildDate")] private static extern IntPtr GetMesenBuildDateWrapper();
 		public static string GetMesenBuildDate()
 		{

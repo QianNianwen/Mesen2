@@ -69,6 +69,11 @@ extern "C" {
 	}
 
 	DllExport uint32_t __stdcall GetMesenVersion() { return _emu->GetSettings()->GetVersion(); }
+	DllExport const char* __stdcall GetMesenVersionString()
+	{
+		static string versionString = _emu->GetSettings()->GetVersionString();
+		return versionString.c_str();
+	}
 	DllExport char* __stdcall GetMesenBuildDate() { return _buildDateTime; }
 
 	DllExport void __stdcall InitDll()

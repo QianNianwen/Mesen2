@@ -132,19 +132,22 @@ void EmuSettings::Serialize(Serializer& s)
 	}
 }
 
+// 个人维护版版本后缀：仅用于展示，不参与数字版本比较
+static constexpr const char* VersionSuffix = "_qnw";
+
 uint32_t EmuSettings::GetVersion()
 {
-	//Version 2.1.1
+	//Version 2.2.2_qnw
 	uint16_t major = 2;
-	uint8_t minor = 1;
-	uint8_t revision = 1;
+	uint8_t minor = 2;
+	uint8_t revision = 2;
 	return (major << 16) | (minor << 8) | revision;
 }
 
 string EmuSettings::GetVersionString()
 {
 	uint32_t version = GetVersion();
-	return std::to_string(version >> 16) + "." + std::to_string((version >> 8) & 0xFF) + "." + std::to_string(version & 0xFF);
+	return std::to_string(version >> 16) + "." + std::to_string((version >> 8) & 0xFF) + "." + std::to_string(version & 0xFF) + VersionSuffix;
 }
 
 void EmuSettings::ProcessString(string & str, const char ** strPointer)

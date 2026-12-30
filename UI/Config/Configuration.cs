@@ -20,7 +20,7 @@ namespace Mesen.Config
 	{
 		private string _fileData = "";
 
-		public string Version { get; set; } = "2.1.1";
+		public string Version { get; set; } = "2.2.2_qnw";
 		public int ConfigUpgrade { get; set; } = 0;
 
 		[Reactive] public VideoConfig Video { get; set; } = new();
@@ -129,7 +129,7 @@ namespace Mesen.Config
 			}
 
 			ConfigUpgrade = (int)ConfigUpgradeHint.NextValue - 1;
-			Version = EmuApi.GetMesenVersion().ToString(3);
+			Version = EmuApi.GetMesenVersionString();
 		}
 
 		public void InitializeDefaults()
